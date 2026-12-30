@@ -11,7 +11,6 @@ public sealed class SSGOracleMMDE {
     ObjectiveFunctionGame utility;
     bool parallel_;
     public SSGOracleMMDE(Random random, SSGBarrierEnv2 env, SSGBarrierSetting setting, PointFixMode mode, ILoggerFactory loggerFactory) {
-        int N_PopAttacker = env.N_Airship + 1;
         this.env = env;
         this.setting = setting;
         utility = BuildUtility(env, setting);
@@ -19,8 +18,8 @@ public sealed class SSGOracleMMDE {
 #if DEBUG && DETAIL
         parallel_ = false;
 #endif
-        int N = Max(300, 100 * env.N_Airship);
-        aCGA4Hull = new(N, 2 * N, Max((int)(0.1 * N), 1), utility, env, random, loggerFactory.CreateLogger<MMDE4Hull>(), parallel_) {
+        int N = 100 * env.N_Airship;
+        aCGA4Hull = new(N, 2 * N, (int)Ceiling(0.1 * N), utility, env, random, loggerFactory.CreateLogger<MMDE4Hull>(), parallel_) {
             F = SSGConfig.F,
             CR = SSGConfig.R,
             PointFixMode = mode,

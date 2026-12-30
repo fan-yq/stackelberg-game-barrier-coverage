@@ -95,6 +95,10 @@ dotnet run -c Release --project BuoyancyAircraft.Samples SSGBarrierSamples2 -n 3
 dotnet run -c Release --project BuoyancyAircraft.Samples SSGBarrierSamples2 -n 3 -d 12 --iter 1000 --case HullArea4 --method SSGDE
 ```
 
+```sh
+dotnet run -c Release --project BuoyancyAircraft.Samples -- SSGPredefined predefined -f "data/SSG/SSG_HullArea420260515_NSO3_NSI3_NAI6_NC3_IT1000_EPS20.001_SSGDE_crowdingFalse_fixProj_s20260515.json" --eps2=0.001
+```
+
 **LargeArea**
 
 ```sh
@@ -109,6 +113,7 @@ dotnet run -c Release --project BuoyancyAircraft.Samples SSGBarrierSamples2 -n 3
 
 ```sh
 dotnet run -c Release --project BuoyancyAircraft.Samples SSGBarrierSamples2 -n 3 -d 6 --iter 1000 --case HullArea4 --method ACDE
+dotnet run -c Release --project BuoyancyAircraft.Samples SSGBarrierSamples2 -n 3 -d 6 --iter 1000 --case HullArea4 --method MMDE
 # dotnet run -c Release --project BuoyancyAircraft.Samples SSGBarrierSamples2 -n 3 -d 6 --iter 200 --case HullArea4 --method AttackerOracle2
 # dotnet run -c Release --project BuoyancyAircraft.Samples SSGPredefined line --case HullArea4 -n 3 -d 6 --iter 1000
 ```
@@ -135,6 +140,7 @@ python py/SSG/run-seeds.py --num-runs 30 --seed2-step 1 --seed2-start 20261112 -
 python py/SSG/run-seeds.py --num-runs 30 --seed2-step 1 --seed2-start 20261112 --iter 1000 --case HullArea5 --method SSGDENoAttUpdate
 python py/SSG/run-seeds.py --num-runs 30 --seed2-step 1 --seed2-start 20261112 --iter 1000 --case HullArea5 --method ACDE
 python py/SSG/run-seeds.py --num-runs 30 --seed2-step 1 --seed2-start 20261112 --iter 1000 --case HullArea5 --method SSGDEPureDE
+python py/SSG/run-seeds.py --num-runs 30 --seed2-step 1 --seed2-start 20261112 --iter 1000 --case HullArea5 --method MMDE
 ```
 
 **统计与固定解比较**

@@ -207,7 +207,7 @@ def main():
     # results = load_single_sumary_file("data/SSG/summary_20260630_162014.json")
     # results = load_single_sumary_file("data/SSG/summary_20261110_163006.json")
     # results = load_single_sumary_file("data/SSG/summary_20261114_220300.json")
-    # results = load_single_sumary_file("data/SSG/summary_20261114_223449.json")
+    # results = load_single_sumary_file("data/SSG4/summary_20261114_223449.json")
     results = load_single_sumary_file("data/SSG/summary_20261117_161856.json")
 
     if not results:
@@ -226,6 +226,7 @@ def main():
 
     # Print summary tables as markdown
     print_markdown_table(df, "mean_mse", "MARKDOWN TABLE (mean_mse)", False)
+    print_markdown_table(df, "std_mse", "MARKDOWN TABLE (std_mse)", False)
     print_markdown_table(df, "max_min", "MARKDOWN TABLE (max_min)")
 
     print("\nAnalysis complete!")
